@@ -26,15 +26,17 @@ jobs:
           persist-credentials: false
 
       - name: Scan for credentials
-        run: bash "Rules & Workflows/secret_scan.sh"
+        run: bash secret_scan.sh
 
-      - name: Build public files
-        run: make -f "Rules & Workflows/Makefile" build
+      - name: Stage public files
+        run: |
+          mkdir public
+          cp CNAME *.html *.css *.js *.png *.ico public/
 
       - name: Upload public files
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: Website/build
+          path: public
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

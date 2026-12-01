@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repository_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+repository_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 audit_directory="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/skevia-secret-scan.XXXXXX")"
 trap 'rm -rf -- "${audit_directory}"' EXIT
 
