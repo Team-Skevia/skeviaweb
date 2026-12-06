@@ -15,9 +15,9 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=contact1" />
+    <link rel="stylesheet" href="styles.css?v=anvil2" />
   </head>
-  <body>
+  <body class="anvil">
     <a class="skip" href="#content">Skip to content</a>
     <header class="nav">
       <div class="nav-inner">
@@ -37,29 +37,50 @@
         </div>
       </div>
     </header>
-    <main class="sheet" id="content">
-      <h1>ANVIL</h1>
-      <ul class="points">
-        <li>
-          <h2>Powerful AI, without buying a new computer</h2>
-          <p>Advanced AI normally calls for expensive, brand-new hardware or a paid online service. ANVIL brings it to the computer you already own, even an older or budget one.</p>
-        </li>
-        <li>
-          <h2>Your information stays yours</h2>
-          <p>Everything you ask and everything it answers stays on your computer. Nothing is sent to a company, a server or anyone else.</p>
-        </li>
-        <li>
-          <h2>No monthly bills</h2>
-          <p>There is no subscription, no meter and no ongoing fee for using it. Ask as much as you like.</p>
-        </li>
-        <li>
-          <h2>No internet needed</h2>
-          <p>It works with the connection off, so it is just as useful in a remote area, on a trip or anywhere the signal is weak.</p>
-        </li>
-      </ul>
-      <p class="price">$49.99</p>
-      <p class="soon">Coming soon</p>
+
+    <main id="content">
+      <section class="anvil-hero">
+        <div class="glow" aria-hidden="true"><span></span><span></span></div>
+        <h1 class="anvil-title">
+          <img class="anvil-wordmark" src="anvil-wordmark.svg" alt="ANVIL" width="473" height="104" />
+        </h1>
+        <p class="anvil-tagline">Powerful, private AI that runs on the computer you already own.</p>
+        <div class="anvil-offer">
+          <p class="price">$19.99</p>
+          <p class="soon">Coming soon</p>
+        </div>
+      </section>
+
+      <section class="anvil-points" aria-label="Why ANVIL">
+        <ul>
+          <li class="reveal" data-scroll="0.8">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2" /><path d="M2 19.5h20" /></svg>
+            <h2>Powerful AI, without buying a new computer</h2>
+            <p>Advanced AI normally calls for expensive, brand-new hardware or a paid online service. ANVIL brings it to the computer you already own, even an older or budget one.</p>
+          </li>
+          <li class="reveal" data-scroll="0.8">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7.5a4 4 0 0 1 8 0V11" /></svg>
+            <h2>Your information stays yours</h2>
+            <p>Everything you ask and everything it answers stays on your computer. Nothing is sent to a company, a server or anyone else.</p>
+          </li>
+          <li class="reveal" data-scroll="0.8">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.7-3.7-4-5.5-4a4 4 0 0 0 0 8c1.8 0 3.5-1.3 5.5-4Zm0 0c2 2.7 3.7 4 5.5 4a4 4 0 0 0 0-8c-1.8 0-3.5 1.3-5.5 4Z" /></svg>
+            <h2>No monthly bills</h2>
+            <p>There is no subscription, no meter and no ongoing fee for using it. Ask as much as you like.</p>
+          </li>
+          <li class="reveal" data-scroll="0.8">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5h.01M8.6 15.9a5 5 0 0 1 6.8 0M5.2 12.6a10 10 0 0 1 4.6-2.4M18.8 12.6a10 10 0 0 0-2.3-1.6M2 9a15 15 0 0 1 4.3-2.7M22 9a15 15 0 0 0-11.4-3.9M3 3l18 18" /></svg>
+            <h2>No internet needed</h2>
+            <p>It works with the connection off, so it is just as useful in a remote area, on a trip or anywhere the signal is weak.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="anvil-close reveal" data-scroll="0.75">
+        <a class="btn" href="contact.html">Get in touch</a>
+      </section>
     </main>
+
     <footer class="footer">
       <p>© <span data-year>2026</span> Skevia. All rights reserved.</p>
     </footer>

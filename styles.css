@@ -214,48 +214,6 @@ a.menu-button[aria-current="page"] {
   filter: drop-shadow(0 0 28px rgba(14, 136, 12, 0.35));
 }
 
-.points {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: min(860px, 100%);
-  margin: 56px 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-  border-top: 1px solid rgba(12, 122, 11, 0.32);
-}
-
-.points li {
-  padding: 26px 34px 28px 0;
-  border-bottom: 1px solid rgba(12, 122, 11, 0.18);
-}
-
-.points li:nth-child(odd) {
-  padding-right: 40px;
-  border-right: 1px solid rgba(12, 122, 11, 0.18);
-}
-
-.points li:nth-child(even) {
-  padding-left: 40px;
-}
-
-.points h2 {
-  color: var(--green-hi);
-  font-family: var(--display);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.points p {
-  margin-top: 8px;
-  color: var(--text);
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1.45;
-}
-
 .mail {
   margin-top: 28px;
   font-family: var(--display);
@@ -415,24 +373,317 @@ a.menu-button[aria-current="page"] {
   font-size: 14px;
 }
 
-.sheet .price {
-  margin-top: 48px;
+/* ANVIL page. Accents come from the ANVIL app icon: a lime bar and an emerald-to-mint bar. */
+.anvil {
+  --lime: #addf5d;
+  --lime-deep: #88ce1e;
+  --emerald: #0f7556;
+  --mint: #32ce95;
+  --surface: #0d110e;
 }
 
-.sheet .soon {
-  margin-top: 16px;
+.anvil-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(64px, 11vh, 132px) 22px clamp(48px, 8vh, 88px);
+  text-align: center;
+}
+
+.anvil-hero > .glow span:first-child {
+  --tint: 136, 206, 30;
+  width: 70vmax;
+  height: 70vmax;
+  top: -40vmax;
+  left: -24vmax;
+}
+
+.anvil-hero > .glow span:last-child {
+  --tint: 50, 206, 149;
+  width: 70vmax;
+  height: 70vmax;
+  right: -26vmax;
+  bottom: -52vmax;
+}
+
+/* Unclipped at the bottom so the glow runs on behind the cards; main clips it at the sides. */
+.anvil .anvil-hero > .glow {
+  overflow: visible;
+}
+
+.anvil-hero > .glow span {
+  opacity: 0.55;
+}
+
+.anvil-title,
+.anvil-feature h2 {
+  line-height: 0;
+}
+
+/* anvil-wordmark.svg: the logo A + NVIL. The height sets the size; the width follows the picture. */
+.anvil-wordmark {
+  display: block;
+  width: auto;
+  height: clamp(56px, 8vw, 104px);
+  filter: drop-shadow(0 12px 34px rgba(50, 206, 149, 0.16));
+}
+
+.anvil-tagline {
+  max-width: 30ch;
+  margin-top: clamp(24px, 3.6vh, 40px);
+  color: #c9d2c9;
+  font-family: var(--display);
+  font-size: clamp(20px, 2.3vw, 30px);
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.anvil-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 20px;
+  margin-top: clamp(28px, 4vh, 40px);
+}
+
+.anvil .price {
+  margin: 0;
+}
+
+.anvil .soon {
+  border-color: rgba(50, 206, 149, 0.55);
+  color: var(--mint);
+}
+
+.anvil-hero > :not(.glow) {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+}
+
+.anvil-hero > .anvil-tagline {
+  animation-delay: 0.08s;
+}
+
+.anvil-hero > .anvil-offer {
+  animation-delay: 0.16s;
+}
+
+.anvil-points ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: min(1080px, 100% - 44px);
+  margin: clamp(16px, 3vh, 40px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.anvil-points li {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 30px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.anvil-points li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--lime-deep), var(--mint));
+}
+
+.anvil-points svg {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(50, 206, 149, 0.1);
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anvil-points h2 {
+  margin-top: 20px;
+  font-family: var(--display);
+  font-size: clamp(19px, 1.5vw, 24px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.anvil-points p {
+  margin-top: 10px;
+  color: #a3aea3;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.anvil-close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(56px, 9vh, 104px) 22px clamp(64px, 10vh, 120px);
+  text-align: center;
+}
+
+.anvil-close .btn {
+  padding: 0.75em 1.6em;
+  background: linear-gradient(100deg, var(--lime-deep), var(--mint));
+  color: #04140d;
+  font-size: 16px;
+  font-weight: 600;
+  transition: filter 0.2s;
+}
+
+.anvil-close .btn:hover {
+  background: linear-gradient(100deg, var(--lime-deep), var(--mint));
+  filter: brightness(1.1);
+}
+
+/* Home page: the slogan under the lockup, and the ANVIL section below the hero. */
+.slogan {
+  margin-top: clamp(14px, 2.4vh, 30px);
+  color: #b9c3b9;
+  font-family: var(--display);
+  font-size: clamp(17px, 1.9vw, 30px);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+}
+
+.anvil-feature {
+  padding: clamp(96px, 16vh, 180px) 22px clamp(104px, 17vh, 190px);
+  background:
+    linear-gradient(90deg, transparent, var(--line) 30%, var(--line) 70%, transparent) top / 100% 1px no-repeat,
+    radial-gradient(ellipse 46% 56% at 50% 46%, rgba(50, 206, 149, 0.07), transparent 70%);
+  text-align: center;
+  scroll-margin-top: 52px;
+}
+
+.anvil-feature > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.anvil-more {
+  color: var(--mint);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-underline-offset: 4px;
+}
+
+.anvil-more span {
+  display: inline-block;
+  transition: translate 0.2s;
+}
+
+.anvil-more:hover {
+  text-decoration: underline;
+}
+
+.anvil-more:hover span {
+  translate: 4px 0;
+}
+
+.anvil-more:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
 }
 
 @media (max-width: 700px) {
-  .points {
+  .anvil-points ul {
     grid-template-columns: 1fr;
   }
 
-  .points li,
-  .points li:nth-child(odd),
-  .points li:nth-child(even) {
-    padding: 22px 0;
-    border-right: 0;
+  .anvil-points li {
+    padding: 24px 22px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anvil-hero > :not(.glow) {
+    animation: none;
+  }
+}
+
+/* Large screens: as wide as the nav, with type to match. */
+@media (min-width: 1600px) {
+  .anvil-points ul {
+    width: min(1320px, 100% - 64px);
+  }
+
+  .anvil-points li {
+    padding: 36px 36px 38px;
+  }
+
+  .anvil-points p {
+    font-size: 18px;
+  }
+
+  .anvil-close .btn,
+  .anvil-more {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 2400px) {
+  .anvil-points ul {
+    width: min(1800px, 100% - 96px);
+  }
+
+  .anvil-wordmark {
+    height: 140px;
+  }
+
+  .anvil-tagline {
+    font-size: 40px;
+  }
+
+  .anvil-points ul {
+    gap: 24px;
+  }
+
+  .anvil-points li {
+    padding: 48px 48px 50px;
+    border-radius: 22px;
+  }
+
+  .anvil-points svg {
+    width: 56px;
+    height: 56px;
+    padding: 11px;
+    border-radius: 14px;
+  }
+
+  .anvil-points h2 {
+    font-size: 31px;
+  }
+
+  .anvil-points p {
+    font-size: 22px;
+  }
+
+  .anvil-close .btn {
+    font-size: 24px;
+  }
+
+  .anvil-more {
+    font-size: 24px;
+  }
+
+  .slogan {
+    font-size: 42px;
   }
 }
 
@@ -447,7 +698,7 @@ a.menu-button[aria-current="page"] {
   padding: 8vh 22px 12vh;
   overflow: hidden;
   text-align: center;
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("smoke.webp") center / cover no-repeat, #000;
+  background: #000;
 }
 
 .hero > * {
@@ -455,14 +706,77 @@ a.menu-button[aria-current="page"] {
   z-index: 1;
 }
 
-.scrim {
+/* Two soft glows drifting slowly behind the page, like the ANVIL app's background. */
+.hero > .glow,
+.anvil-hero > .glow {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 48vw 40vh at 50% 52%, rgba(0, 0, 0, 0.7), transparent 100%),
-    radial-gradient(ellipse 30vw 24vh at 50% 42%, rgba(8, 48, 8, 0.22), transparent 100%);
+}
+
+/* The home hero has a section under it, so its glow fades out before the hero ends. */
+.hero > .glow {
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.glow span {
+  --tint: 12, 122, 11;
+  position: absolute;
+  width: 78vmax;
+  height: 78vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--tint), 0.3),
+    rgba(var(--tint), 0.11) 45%,
+    rgba(var(--tint), 0.03) 75%,
+    transparent
+  );
+  animation:
+    drift-x 17s ease-in-out infinite alternate,
+    drift-y 13s ease-in-out infinite alternate;
+}
+
+.glow span:first-child {
+  top: -44vmax;
+  left: -30vmax;
+}
+
+.glow span:last-child {
+  --dx: -1;
+  --dy: -1;
+  right: -32vmax;
+  bottom: -46vmax;
+  width: 90vmax;
+  height: 90vmax;
+  animation-duration: 21s, 16s;
+}
+
+@keyframes drift-x {
+  from {
+    translate: calc(var(--dx, 1) * -6vw) 0;
+  }
+  to {
+    translate: calc(var(--dx, 1) * 12vw) 0;
+  }
+}
+
+@keyframes drift-y {
+  from {
+    transform: translateY(calc(var(--dy, 1) * -5vh));
+  }
+  to {
+    transform: translateY(calc(var(--dy, 1) * 11vh));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow span {
+    animation: none;
+  }
 }
 
 .hero-content,
@@ -715,19 +1029,6 @@ main {
   background: linear-gradient(90deg, transparent, var(--line) 30%, var(--line) 70%, transparent) top / 100% 1px no-repeat;
   color: var(--muted);
   font-size: 12px;
-}
-
-.home {
-  position: relative;
-}
-
-.home .footer {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 3;
-  background: none;
 }
 
 .motion .hero-content {

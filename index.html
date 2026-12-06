@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=contact1" />
+    <link rel="stylesheet" href="styles.css?v=anvil2" />
     <script>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
     </script>
@@ -45,12 +45,26 @@
 
     <main id="content">
       <section class="hero">
-        <div class="scrim" aria-hidden="true"></div>
+        <div class="glow" aria-hidden="true"><span></span><span></span></div>
         <div class="hero-content">
           <h1 class="lockup" aria-label="Skevia">
             <img src="mark.png" alt="" width="573" height="689" />
             <span aria-hidden="true">KEVIA</span>
           </h1>
+          <p class="slogan">Empower your computer.</p>
+        </div>
+        <a class="scroll-cue" href="#anvil" aria-label="See ANVIL"></a>
+      </section>
+
+      <section class="anvil anvil-feature" id="anvil" aria-label="ANVIL">
+        <div class="reveal" data-scroll="0.7">
+          <h2><img class="anvil-wordmark" src="anvil-wordmark.svg" alt="ANVIL" width="473" height="104" /></h2>
+          <p class="anvil-tagline">Powerful, private AI that runs on the computer you already own.</p>
+          <div class="anvil-offer">
+            <p class="price">$19.99</p>
+            <p class="soon">Coming soon</p>
+            <a class="anvil-more" href="anvil.html">Learn more <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
     </main>
