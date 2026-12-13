@@ -27,7 +27,7 @@ jobs:
       - name: Stage public files
         run: |
           mkdir public
-          cp CNAME *.html *.css *.js *.png *.ico *.svg public/
+          cp -r CNAME *.html *.css *.js assets public/
 
       - name: Upload public files
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

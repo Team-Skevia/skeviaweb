@@ -5,40 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact — Skevia</title>
     <meta name="description" content="Contact Skevia at inquiries@skevia.net." />
-    <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="favicon.ico?v=4" sizes="48x48" />
-    <link rel="icon" href="favicon.png?v=4" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4" />
+    <meta name="theme-color" content="#0c2b1d" />
+    <link rel="icon" href="assets/favicon.ico?v=4" sizes="48x48" />
+    <link rel="icon" href="assets/favicon.png?v=4" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=anvil2" />
+    <link rel="stylesheet" href="styles.css?v=serif22" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
+
     <header class="nav">
-      <div class="nav-inner">
-        <a class="brand" href="index.html" aria-label="Skevia">
-          <img src="mark.png" alt="" width="573" height="689" />
+      <div class="nav-inner wrap">
+        <a class="brand" href="index.html" aria-label="Skevia home">
+          <img src="assets/mark.png" alt="" width="573" height="689" />
           <span aria-hidden="true">KEVIA</span>
         </a>
-        <div class="nav-actions">
-          <a class="menu-button" href="index.html">Home</a>
-          <div class="menu">
-          <button class="menu-button" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="product-menu">Products</button>
-          <div class="menu-panel" id="product-menu" role="menu">
-            <a role="menuitem" href="anvil.html">ANVIL</a>
-          </div>
-        </div>
-          <a class="menu-button" href="contact.html" aria-current="page">Contact</a>
-        </div>
+        <nav aria-label="Main">
+          <a href="index.html#anvil">ANVIL</a>
+          <a href="index.html#privacy">Privacy</a>
+          <a href="index.html#questions">Questions</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
       </div>
     </header>
-    <main class="sheet" id="content">
-      <h1>Contact</h1>
+
+    <main class="column" id="content">
+      <h1>Contact us</h1>
+
       <form class="email-composer" action="mailto:inquiries@skevia.net" method="get" aria-label="Write an email to Skevia" aria-describedby="email-help">
         <div class="composer-toolbar">
           <button class="composer-send" type="submit">
@@ -62,14 +61,19 @@
           <label class="composer-label" for="email-subject">Subject</label>
           <input class="composer-subject" id="email-subject" name="subject" type="text" placeholder="Add a subject" maxlength="200" required />
           <label class="composer-label" for="email-message">Message</label>
-          <textarea class="composer-message" id="email-message" name="body" placeholder="Write your message…" rows="12" required></textarea>
+          <textarea class="composer-message" id="email-message" name="body" placeholder="Write your message…" rows="10" required></textarea>
         </div>
       </form>
       <p class="composer-help" id="email-help">Send opens your email app with your draft ready to send.</p>
     </main>
+
     <footer class="footer">
-      <p>© <span data-year>2026</span> Skevia. All rights reserved.</p>
+      <div class="footer-inner wrap">
+        <p>© <span data-year>2026</span> Skevia. All rights reserved.</p>
+        <a href="mailto:inquiries@skevia.net">inquiries@skevia.net</a>
+      </div>
     </footer>
-    <script src="script.js?v=contact2"></script>
+
+    <script src="script.js?v=serif1"></script>
   </body>
 </html>
