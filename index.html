@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Skevia — private AI for your own computer</title>
-    <meta name="description" content="ANVIL is a Windows app that runs AI on your own computer, and comes with an AI called T&#361;lo. $19.99, no subscription." />
-    <meta property="og:description" content="ANVIL is a Windows app that runs AI on your own computer, and comes with an AI called T&#361;lo. $19.99, no subscription." />
+    <meta name="description" content="ANVIL is a Windows app that runs AI on your own computer. $29.99, no subscription." />
+    <meta property="og:description" content="ANVIL is a Windows app that runs AI on your own computer. $29.99, no subscription." />
     <meta name="theme-color" content="#0c2b1d" />
     <link rel="icon" href="assets/favicon.ico?v=4" sizes="48x48" />
     <link rel="icon" href="assets/favicon.png?v=4" type="image/png" sizes="192x192" />
@@ -16,7 +16,8 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=serif22" />
+    <link rel="stylesheet" href="styles.css?v=hero3" />
+    <noscript><style>.hero.is-playing .hero-copy { opacity: 1; visibility: visible; } .hero.is-playing::before { opacity: 1; }</style></noscript>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -29,7 +30,7 @@
         </a>
         <nav aria-label="Main">
           <a href="#anvil">ANVIL</a>
-          <a href="#privacy">Privacy</a>
+          <a href="#eco">Impact</a>
           <a href="#questions">Questions</a>
           <a href="contact.html">Contact</a>
         </nav>
@@ -37,79 +38,28 @@
     </header>
 
     <main id="content">
-      <section class="stage">
-        <div class="showcase wrap">
-          <div class="showcase-copy">
-            <p class="showcase-logo"><img src="assets/anvil-wordmark.svg" alt="ANVIL" width="473" height="104" /></p>
-            <h1>Run AI on your own PC.</h1>
-            <p class="showcase-tag">A private app that comes with an AI called T&#361;lo.</p>
-            <p class="lead">Get help with the jobs you keep putting off.</p>
-            <p class="price"><strong>$19.99</strong> No subscription · Coming soon</p>
-            <a class="btn" href="mailto:inquiries@skevia.net?subject=Tell%20me%20when%20ANVIL%20is%20out">Tell me when it’s out</a>
-          </div>
+      <section class="hero is-playing" aria-labelledby="hero-title">
+        <video
+          class="hero-video"
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          disableremoteplayback
+          poster="assets/anvil-hero-start.jpg"
+          data-still="assets/anvil-hero-end.jpg"
+          aria-hidden="true"
+        >
+          <source src="assets/anvil-hero-720.mp4" type="video/mp4" media="(max-width: 860px)" />
+          <source src="assets/anvil-hero.mp4" type="video/mp4" />
+        </video>
 
-          <figure>
-            <div class="laptop">
-              <div class="laptop-screen">
-                <div class="anvil-app">
-                  <div class="a-side" aria-hidden="true">
-                    <span class="a-row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>New project</span>
-                    <span class="a-row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</span>
-                    <span class="a-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20"/></svg>Search chats<kbd>Ctrl+K</kbd></span>
-                    <span class="a-label">Projects</span>
-                    <span class="a-chat a-project"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>School<span class="a-add">+</span></span>
-                    <span class="a-label">Today</span>
-                    <span class="a-chat on">Sort my receipts<span class="a-add">&#8943;</span></span>
-                    <span class="a-chat">Note to my landlord</span>
-                    <span class="a-label a-old">Yesterday</span>
-                    <span class="a-chat a-old">Birthday gift ideas</span>
-                    <span class="a-chat a-old">Printer won&#8217;t print</span>
-                    <span class="a-foot"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg>Settings</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg>Store</span></span>
-                  </div>
-                  <div class="a-main">
-                    <div class="a-top" aria-hidden="true">
-                      <span class="a-model">T&#361;lo<span class="a-bars"><i></i><i></i><i></i><i></i></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-                      <span class="a-length">Chat length <b>Long</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-                      <span class="a-window"><span>&#8722;</span><span>&#9633;</span><span>&#215;</span></span>
-                    </div>
-                    <div class="a-thread">
-                      <p class="a-ask">Move my receipts into one folder</p>
-                      <div class="a-card">
-                        <b>Wants to run on this computer</b>
-                        <p>Makes &#8220;Receipts&#8221; and moves files.</p>
-                        <p class="a-risk">Changes things on this computer</p>
-                        <p class="a-fold">&#8250; Show the command</p>
-                        <div class="a-choices" aria-hidden="true"><span class="a-allow">Allow</span><span class="a-deny">Don&#8217;t allow</span></div>
-                      </div>
-                    </div>
-                    <div class="a-box" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="a-field">Ask T&#361;lo anything</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="a-send"><i class="a-stop"></i></span></div>
-                    <p class="a-note">AI can make mistakes</p>
-                  </div>
-                </div>
-                <div class="taskbar" aria-hidden="true">
-                  <span class="t-weather">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="#ffc83d"/><path d="M10 21a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5 3.8 3.8 0 0 1-1 7.5z" fill="#dbe7f3"/></svg>
-                    <span class="t-temp">41&#176;F<br /><span>Partly sunny</span></span>
-                  </span>
-                  <span class="t-apps">
-                    <svg class="ic t-start" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
-                    <span class="t-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20"/></svg>Search</span>
-                    <img class="t-pins" src="assets/taskbar-apps.svg?v=2" alt="" width="184" height="24" />
-                    <span class="t-anvil"></span>
-                  </span>
-                  <span class="t-tray">
-                    <svg class="ic t-extra" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5c6-5.5 14-5.5 20 0M5.5 12.5c4-3.5 9-3.5 13 0M9 16c2-1.5 4-1.5 6 0M12 19.5h.01M4 3l16 18"/></svg>
-                    <svg class="ic t-extra" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>
-                    <svg class="ic t-extra" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h15v8H3zM20.5 11v2M6 11v2M9 11v2M12 11v2"/></svg>
-                    <span class="t-clock">2:30 PM<br />12/12/2026</span>
-                  </span>
-                </div>
-              </div>
-              <img class="laptop-base" src="assets/laptop-base.svg?v=2" alt="" width="1000" height="168" />
-              <div class="laptop-shadow" aria-hidden="true"></div>
-            </div>
-          </figure>
+        <div class="hero-copy wrap">
+          <p class="hero-logo"><img src="assets/anvil-wordmark.svg" alt="ANVIL" width="473" height="104" /></p>
+          <h1 id="hero-title">Your AI. Your PC.</h1>
+          <p class="lead">Private. Offline. Yours.</p>
+          <p class="price"><strong>$29.99</strong> Coming soon</p>
+          <a class="btn btn-light" href="mailto:inquiries@skevia.net?subject=Tell%20me%20when%20ANVIL%20is%20out">Tell me when it’s out</a>
         </div>
       </section>
 
@@ -150,11 +100,7 @@
         <div class="split wrap">
           <div>
             <h2 class="title">It asks first.</h2>
-            <p>ANVIL can let an AI work with your files and run things on your PC, but only if you turn that on. Then you decide how far it goes. Everything it runs shows in the chat, and you can stop it.</p>
-            <div class="undo">
-              <h3>Undo</h3>
-              <p>Put back a file the AI changed.</p>
-            </div>
+            <p>ANVIL can let an AI work with your files and run things on your PC, but only if you turn that on. Then you decide how far it goes. Everything it runs shows in the chat, and you can stop it. If it changes a file, Undo puts the original back.</p>
           </div>
           <ol class="levels">
             <li><strong>Asks every time</strong> Nothing runs until you allow it, not even looking at a folder.</li>
@@ -166,19 +112,10 @@
         </div>
       </section>
 
-      <section class="soft" id="privacy">
-        <div class="split wrap">
-          <div>
-            <h2 class="title">Your chats stay yours</h2>
-            <p>Most AI lives on a company’s servers. With ANVIL, it lives on your computer.</p>
-            <p class="dare">Don’t take our word for it. Once you’re set up, turn off your Wi-Fi and keep asking.</p>
-          </div>
-          <dl class="points">
-            <div><dt>Out of our reach</dt><dd>Saved chats are encrypted, and Skevia never receives them.</dd></div>
-            <div><dt>No account</dt><dd>There is nothing to sign up for and no password to remember.</dd></div>
-            <div><dt>Online only when you choose</dt><dd>You need the internet to set ANVIL up and to download more AIs. Web search, for fresh information, stays off until you turn it on.</dd></div>
-            <div><dt>Yours to clear</dt><dd>Use temporary chats, delete old ones automatically, or export or delete everything.</dd></div>
-          </dl>
+      <section class="soft eco" id="eco">
+        <div class="wrap">
+          <h2 class="title">Lighter on the planet</h2>
+          <p>Most AI answers come from huge data centers that run day and night and need constant cooling. ANVIL works on the computer you already own, so your questions don’t add to that load. You can run AIs on your laptop for hours on a single charge.</p>
         </div>
       </section>
 
@@ -191,8 +128,8 @@
             <p>It installs for your own Windows account, with no administrator password.</p>
           </li>
           <li>
-            <h3>Meet T&#361;lo</h3>
-            <p>The AI is ready once ANVIL is set up, so there is nothing to choose.</p>
+            <h3>Nothing to choose</h3>
+            <p>An AI is ready as soon as ANVIL is set up.</p>
           </li>
           <li>
             <h3>Start asking</h3>
@@ -204,28 +141,21 @@
       <section class="section faq wrap" id="questions">
         <h2 class="title">Questions</h2>
         <details>
-          <summary>Do I need a new computer?</summary>
-          <p>How fast answers come depends a lot on your computer and which AI you use.</p>
+          <summary>Can I move my chats to a new computer?</summary>
+          <p>Yes. Export everything you’ve saved, then bring it into ANVIL on the new computer.</p>
         </details>
         <details>
-          <summary>Which computers does it run on?</summary>
-          <p>Windows PCs.</p>
+          <summary>Does ANVIL need a graphics card?</summary>
+          <p>No. ANVIL runs without one, so it works on everyday laptops and desktops.</p>
         </details>
         <details>
-          <summary>Can the AI get things wrong?</summary>
-          <p>Yes. Any AI can make mistakes, so check anything important.</p>
+          <summary>When web search is on, what gets sent?</summary>
+          <p>Only the words being searched for. Your chat stays on your computer, and Skevia doesn’t see your searches.</p>
         </details>
         <details>
-          <summary>Can I uninstall it?</summary>
-          <p>Yes. Uninstalling removes ANVIL with your saved chats and settings, and asks whether to delete the AI models you downloaded too.</p>
+          <summary>If someone else uses my PC, can they read my chats?</summary>
+          <p>Not from their own Windows account. ANVIL installs for your account only, and your chats are encrypted.</p>
         </details>
-      </section>
-
-      <section class="intro wrap">
-        <h2>Empower your computer</h2>
-        <div class="actions">
-          <a class="btn" href="contact.html">Contact us</a>
-        </div>
       </section>
     </main>
 
@@ -236,6 +166,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=serif1"></script>
+    <script src="script.js?v=hero3"></script>
   </body>
 </html>

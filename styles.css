@@ -199,487 +199,164 @@ main {
   background: #16442f;
 }
 
-/* Home */
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.375rem;
-  padding-block: 3.5rem 2.5rem;
-  text-align: center;
-}
-
-.intro h1 {
-  max-width: 52rem;
-}
-
-.lead {
-  max-width: 45rem;
-  color: var(--body);
-  font-size: 1.25rem;
-  line-height: 1.55;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem 1.75rem;
-}
-
-.stage {
-  padding: 2rem 1.375rem 1.25rem;
-  background: radial-gradient(ellipse at 50% 38%, #f6f9f6 0%, #e9f0ea 55%, #dde7df 100%);
-}
-
-.laptop {
-  width: min(43.75rem, 100%);
-  margin-inline: auto;
-}
-
-/* The lid: black bezel in a metal rim */
-.laptop-screen {
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  /* a widescreen lid; it only grows if what is on it will not fit */
-  aspect-ratio: 16 / 10.4;
-  --bezel: 1.125rem 0.625rem 0.875rem;
+/* Home: the film of ANVIL opening, with the pitch laid over it */
+.hero {
   position: relative;
-  width: 86%;
-  margin-inline: auto;
-  padding: var(--bezel);
-  border: 2px solid #aab4ad;
-  border-bottom: 0;
-  border-radius: 1.125rem 1.125rem 0 0;
-  background: #111614;
-  box-shadow: inset 0 0 0 1px #343d38;
+  overflow: hidden;
+  background: #1c130d;
+  color: #fff;
 }
 
-/* Camera and its light */
-.laptop-screen::before {
-  content: "";
-  position: absolute;
-  top: 0.3125rem;
-  left: calc(50% - 0.21875rem);
-  width: 0.4375rem;
-  height: 0.4375rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #6f93b5, #0a1218 65%);
-  box-shadow: 0 0 0 2px #2a322e, 0.875rem 0 0 -0.125rem #3d4842;
-}
-
-/* Glare on the glass */
-.laptop-screen::after {
-  content: "";
-  position: absolute;
-  inset: var(--bezel);
-  border-radius: 0.3125rem;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025) 34%, transparent 34.2%);
-  pointer-events: none;
-}
-
-.laptop-base {
+.hero-video {
   display: block;
   width: 100%;
+  height: 56.25vw;
+  /* Full width, but no taller than the window: crops at most a sliver off the top and bottom */
+  height: min(56.25vw, max(100svh - 3.25rem, 48vw));
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+/* Shades the left of the film so the words stay readable */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(14, 10, 7, 0.8) 0%, rgba(14, 10, 7, 0.55) 30%, rgba(14, 10, 7, 0) 56%);
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.125rem;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+}
+
+.hero-logo {
+  line-height: 0;
+}
+
+.hero-logo img {
+  width: min(15rem, 100%);
   height: auto;
 }
 
-.laptop-shadow {
-  height: 1.875rem;
-  margin-top: -0.25rem;
-  background: radial-gradient(closest-side, rgba(8, 30, 18, 0.35), transparent);
+.hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.25rem, 3.8vw, 3.375rem);
+  line-height: 1.08;
 }
 
-.taskbar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 0.5rem;
-  height: 1.75rem;
-  padding-inline: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0 0 0.3125rem 0.3125rem;
-  background: #1a1e1c;
-  color: #e8ece8;
-  font-family: "Segoe UI", var(--sans);
-  font-size: 0.625rem;
+.hero .lead {
+  max-width: 25rem;
+  text-wrap: balance;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
-.t-apps,
-.t-tray,
-.t-search {
-  display: flex;
-  align-items: center;
+.hero .price {
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.t-weather {
-  display: flex;
-  grid-column: 1;
-  justify-self: start;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.4375rem;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.t-weather svg {
-  width: 0.9375rem;
-  height: 0.9375rem;
-}
-
-.t-temp span {
-  color: #aab4ad;
-}
-
-.t-apps {
-  grid-column: 2;
-  gap: 0.5rem;
-  font-size: 0.6875rem;
-}
-
-.t-search {
-  gap: 0.25rem;
-  padding: 0.125rem 0.625rem 0.125rem 0.375rem;
-  border-radius: 1rem;
-  background: #2b322e;
-  color: #aab4ad;
-  font-size: 0.625rem;
-}
-
-.t-pins {
-  width: auto;
-  height: 0.75rem;
-}
-
-.t-tray {
-  grid-column: 3;
-  justify-self: end;
-  gap: 0.25rem;
-  font-size: 0.5rem;
-}
-
-.t-clock {
-  font-size: 0.4375rem;
-  line-height: 1.25;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.taskbar .t-start {
-  fill: #8fc7ff;
-  stroke: none;
-}
-
-/* The A from the ANVIL logo, marked as the open app */
-.t-anvil {
-  width: 0.8125rem;
-  height: 0.8125rem;
-  background: url("assets/anvil-wordmark.svg") left center / auto 100% no-repeat;
-  box-shadow: 0 0.3125rem 0 -0.0625rem #1a1e1c, 0 0.4375rem 0 -0.0625rem #2fbf4a;
-}
-
-/* The ANVIL window on the laptop screens, in the app's dark theme */
-/* Zoomed out to 80% */
-.anvil-app {
-  zoom: 0.8;
-  display: grid;
-  grid-template-columns: 27% minmax(0, 1fr);
-  flex: 1 0 auto;
-  overflow: hidden;
-  border-radius: 0.3125rem 0.3125rem 0 0;
-  background: #212121;
-  color: #f2f5f2;
-  font-family: "Segoe UI", var(--sans);
-  font-size: 0.6875rem;
-  line-height: 1.45;
-  text-align: left;
-}
-
-.anvil-app p {
-  margin: 0;
-}
-
-.ic {
-  width: 1.2em;
-  height: 1.2em;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.a-side {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  min-width: 0;
-  padding-top: 0.625rem;
-  border-right: 1px solid rgba(12, 122, 11, 0.22);
-  background: #141a15;
-}
-
-.a-row,
-.a-search,
-.a-label,
-.a-chat {
-  display: flex;
-  overflow: hidden;
-  align-items: center;
-  gap: 0.5rem;
-  margin-inline: 0.5rem;
-  padding: 0.3125rem 0.5rem;
-  border-radius: 0.5rem;
-  white-space: nowrap;
-}
-
-.a-row .ic {
-  color: #0e880c;
-}
-
-.a-search {
-  margin-block: 0.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #212121;
-  color: #8f998f;
-}
-
-.a-search kbd {
-  margin-left: auto;
-  font: inherit;
-  font-size: 0.5625rem;
-}
-
-.a-label {
-  color: #8f998f;
-  font-weight: 600;
-}
-
-.a-chat.on {
-  background: rgba(12, 122, 11, 0.16);
-}
-
-.a-foot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: auto;
-  padding: 0.625rem;
-  border-top: 1px solid rgba(12, 122, 11, 0.22);
-  background: #0b100c;
-}
-
-.a-foot span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  color: #f2f5f2;
-}
-
-.a-main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 0 0.875rem 0.5rem;
-}
-
-.a-top {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.5rem;
-}
-
-.a-model,
-.a-window {
-  display: flex;
-  align-items: center;
-  gap: 0.3125rem;
-}
-
-.a-model {
-  font-family: Outfit, var(--sans);
-  font-weight: 500;
-  font-size: 0.75rem;
-  white-space: nowrap;
-}
-
-.a-window {
-  margin-left: auto;
-  gap: 0.625rem;
-  color: #8f998f;
-  font-size: 0.8125rem;
-}
-
-.a-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 1px;
-  height: 0.625rem;
-}
-
-.a-bars i {
-  width: 2px;
-  height: 30%;
-  background: #0e880c;
-}
-
-.a-bars i:nth-child(2) {
-  height: 52%;
-}
-
-.a-bars i:nth-child(3) {
-  height: 75%;
-}
-
-.a-bars i:nth-child(4) {
-  height: 100%;
-}
-
-.a-thread {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding-block: 0.75rem;
-}
-
-.anvil-app .a-ask {
-  align-self: flex-end;
-  max-width: 85%;
-  padding: 0.5rem 0.75rem;
-  border: 2px solid #135212;
-  border-radius: 1.125rem;
-  background: #0f2a10;
-}
-
-.a-box {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
-  border: 2px solid #6b746b;
-  border-radius: 2rem;
-  background: #0a0f0a;
-  color: #8f998f;
-}
-
-.a-field {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-/* Stop, shown while the answer is on its way */
-.a-send {
-  display: grid;
-  place-items: center;
-  width: 1.875rem;
-  height: 1.875rem;
-  border-radius: 50%;
-  background: #0c7a0b;
+.price strong {
+  margin-right: 0.625rem;
   color: #fff;
+  font-family: var(--serif);
+  font-size: 1.75rem;
 }
 
-.a-stop {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 1px;
+.btn-light {
   background: #fff;
+  color: var(--forest);
+  text-shadow: none;
 }
 
-.a-length {
-  display: flex;
-  align-items: center;
-  gap: 0.1875rem;
-  color: #8f998f;
-  font-size: 0.625rem;
-  white-space: nowrap;
+.btn-light:hover {
+  background: #dce8df;
 }
 
-.a-length b {
-  color: #f2f5f2;
-  font-weight: 600;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: hero-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .hero-copy > :nth-child(4),
+  .hero-copy > :nth-child(5) {
+    animation-delay: 0.3s;
+  }
 }
 
-.a-project {
-  font-weight: 600;
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
 }
 
-.a-project .ic {
-  color: #0e880c;
+/* Wide screens: the words sit on the film, so they wait until it has finished.
+   script.js removes .is-playing when the film ends or is paused. */
+@media (min-width: 861px) {
+  .hero-copy {
+    transition: opacity 0.4s ease, visibility 0.4s;
+  }
+
+  .hero.is-playing::before {
+    opacity: 0;
+  }
+
+  .hero.is-playing .hero-copy {
+    opacity: 0;
+    visibility: hidden;
+    /* Safety net: show the words anyway if the script never runs */
+    animation: hero-show 0s 14s forwards;
+  }
+
+  .hero.is-playing .hero-copy > * {
+    animation: none;
+  }
 }
 
-.a-add {
-  margin-left: auto;
-  color: #8f998f;
+@keyframes hero-show {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
-/* The box ANVIL shows before it changes anything */
-.a-card {
-  align-self: flex-start;
-  width: min(19rem, 100%);
-  padding: 0.625rem 0.875rem 0.75rem;
-  border: 2px solid #135212;
-  border-radius: 0.75rem;
-  background: #0a0f0a;
-}
+/* Narrow screens: the film on top, a tighter crop on the laptop, the words below */
+@media (max-width: 860px) {
+  .hero::before {
+    display: none;
+  }
 
-.a-card b {
-  font-weight: 600;
-}
+  .hero-video {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-position: 78% 50%;
+  }
 
-.anvil-app .a-card .a-risk,
-.anvil-app .a-card .a-fold {
-  color: #8f998f;
-}
-
-.anvil-app .a-card .a-fold {
-  margin-top: 0.25rem;
-}
-
-.a-choices {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.625rem;
-}
-
-.a-choices span {
-  padding: 0.3125rem 0.875rem;
-  border-radius: 2rem;
-}
-
-.a-allow {
-  background: #0c7a0b;
-  color: #fff;
-  font-weight: 600;
-}
-
-.a-deny {
-  border: 1px solid #2b332c;
-}
-
-/* The company section */
-.intro h2 {
-  max-width: 52rem;
-  margin: 0;
-  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
-  line-height: 1.2;
-}
-
-/* "The AI with manners" beside the laptop */
-.showcase-copy h1 {
-  color: var(--ink);
-  font-size: clamp(2.125rem, 3.8vw, 2.875rem);
-}
-
-.showcase-copy .showcase-tag {
-  font-size: 1.375rem;
+  .hero-copy {
+    position: static;
+    padding-block: 2rem 2.75rem;
+    text-shadow: none;
+  }
 }
 
 /* How far ANVIL may go */
@@ -733,156 +410,10 @@ main {
   font-size: 0.875rem;
 }
 
-.undo {
-  margin-top: 2rem;
-  padding: 1.25rem 1.5rem;
-  border-left: 4px solid var(--green);
-  background: #eaf1eb;
-}
-
-.undo h3 {
-  font-size: 1.75rem;
-}
-
-.dare {
-  margin-top: 1.5rem;
-  padding-left: 1rem;
-  border-left: 4px solid var(--forest);
-  font-weight: 600;
-}
-
-.split > div .dare {
-  color: var(--ink);
-}
-
 .section-lead {
   margin: -1rem 0 2rem;
   color: var(--body);
   font-size: 1.1875rem;
-}
-
-/* Less room on the screen: drop the extras */
-@container (max-width: 30rem) {
-  .t-search,
-  .t-extra,
-  .a-length,
-  .a-search kbd,
-  .a-add {
-    display: none;
-  }
-
-  .a-foot {
-    padding-inline: 0.125rem;
-  }
-
-  .a-foot span {
-    gap: 0.1875rem;
-  }
-}
-
-@container (max-width: 13rem) {
-  .t-temp br,
-  .t-temp span {
-    display: none;
-  }
-}
-
-@container (max-width: 21rem) {
-  .taskbar {
-    gap: 0.25rem;
-    padding-inline: 0.25rem;
-  }
-
-  .t-apps {
-    gap: 0.25rem;
-  }
-
-  .t-pins {
-    height: 0.5rem;
-  }
-
-  .t-anvil {
-    width: 0.75rem;
-    height: 0.75rem;
-  }
-}
-
-/* A narrower screen shows a smaller picture of the app, so it stays widescreen */
-@container (max-width: 31rem) {
-  .anvil-app {
-    zoom: 0.72;
-  }
-
-  .a-side .a-old {
-    display: none;
-  }
-}
-
-@container (max-width: 27rem) {
-  .anvil-app {
-    zoom: 0.67;
-  }
-}
-
-@container (max-width: 21rem) {
-  .anvil-app {
-    zoom: 0.6;
-  }
-
-  .anvil-app .a-note,
-  .anvil-app .a-fold {
-    display: none;
-  }
-
-  .taskbar {
-    height: 1.5rem;
-  }
-}
-
-@container (max-width: 14rem) {
-  .anvil-app {
-    zoom: 0.5;
-  }
-}
-
-.anvil-app .a-note {
-  margin-top: 0.375rem;
-  color: #8f998f;
-  font-size: 0.625rem;
-  text-align: center;
-}
-
-/* ANVIL beside the laptop (home and ANVIL pages) */
-.showcase {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 2rem;
-  align-items: center;
-}
-
-.showcase-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.125rem;
-  color: var(--body);
-}
-
-.showcase-copy .title {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: 0.08em;
-}
-
-.showcase-tag {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  font-weight: 600;
-  line-height: 1.22;
-  text-wrap: balance;
 }
 
 /* Contact: one calm column */
@@ -976,29 +507,11 @@ h3 {
   color: #fff;
 }
 
-.showcase-logo {
-  margin: 0;
-  line-height: 0;
-}
-
-.showcase-logo img {
-  width: min(16rem, 100%);
-  height: auto;
-}
-
-.price strong {
-  margin-right: 0.625rem;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.75rem;
-}
-
 .section {
   padding-block: 4rem;
 }
 
-.features,
-.points {
+.features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 4rem;
@@ -1008,19 +521,16 @@ h3 {
   margin-top: 3rem;
 }
 
-.features div,
-.points div {
+.features div {
   padding-block: 1.125rem;
   border-top: 1px solid var(--line);
 }
 
-.features dt,
-.points dt {
+.features dt {
   font-weight: 600;
 }
 
-.features dd,
-.points dd {
+.features dd {
   color: var(--body);
 }
 
@@ -1029,12 +539,15 @@ h3 {
   background: linear-gradient(135deg, #f1f6f2, #e2ebe4);
 }
 
-.soft .points {
-  grid-template-columns: 1fr;
+/* Eco: a short band */
+.eco {
+  padding-block: 3rem;
 }
 
-.soft .points div {
-  border-color: #bccbc0;
+.eco p {
+  max-width: 42rem;
+  color: var(--body);
+  font-size: 1.1875rem;
 }
 
 .split {
@@ -1122,10 +635,6 @@ h3 {
 }
 
 @media (max-width: 960px) {
-  .showcase {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .split {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -1157,14 +666,6 @@ h3 {
   .nav nav {
     column-gap: 0.75rem;
     font-size: 0.9375rem;
-  }
-
-  .anvil-app {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .a-side {
-    display: none;
   }
 
   .uses,
@@ -1308,19 +809,4 @@ h3 {
   margin-top: -1rem;
   color: var(--muted);
   font-size: 0.9375rem;
-}
-
-/* Phones and small tablets */
-@media (max-width: 760px) {
-  .stage {
-    padding-inline: 0.75rem;
-  }
-
-  .laptop-screen {
-    --bezel: 0.875rem 0.375rem 0.5rem;
-  }
-
-  .laptop-screen::before {
-    top: 0.1875rem;
-  }
 }
