@@ -6,7 +6,8 @@ Run with uv (downloads Blender's Python module the first time):
       --hdri  <lebombo_4k.hdr> --wood <folder with wood_table_001_*_2k.jpg> ^
       --screens <folder with screen_001.png ... screen_064.png> --out <frames folder>
 
-The screen frames come from laptop.html (the boot animation, captured flat).
+The screen frames come from screen.html (the Windows desktop, a click on ANVIL in the taskbar, the window
+opening), captured flat by capture_screen.py. Keep POWER_T here in step with POWER there.
 """
 
 import argparse
@@ -25,7 +26,7 @@ ap.add_argument("--wood", required=True)
 ap.add_argument("--screens", required=True)
 ap.add_argument("--logo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "mark.png"))
 ap.add_argument("--out", required=True)
-ap.add_argument("--frames", default="1-240", help="e.g. 1-240, or 1,60,120")
+ap.add_argument("--frames", default="1-180", help="e.g. 1-180, or 1,60,120")
 ap.add_argument("--scale", type=int, default=100, help="resolution percent of 1920x1080")
 ap.add_argument("--samples", type=int, default=256)
 ap.add_argument("--hdri-rot", type=float, default=120.0)
@@ -45,11 +46,11 @@ os.makedirs(TEX_DIR, exist_ok=True)
 
 # ---------------------------------------------------------------- timing
 FPS = 30
-DUR = 8.0
+DUR = 6.0
 NF = int(DUR * FPS)            # frames 1..NF
-POWER_T = 3.2                   # screen turns on (seconds)
+POWER_T = 1.9                   # screen wakes (seconds); screen_001.png is this moment
 POWER_F = int(round(POWER_T * FPS)) + 1
-OPEN_DEG = 108.0
+OPEN_DEG = 110.0
 
 
 def t_of(f):
@@ -72,14 +73,17 @@ def inout(k):
     return 4 * k ** 3 if k < 0.5 else 1 - (-2 * k + 2) ** 3 / 2
 
 
+def sine_inout(k):
+    return 0.5 - 0.5 * math.cos(math.pi * k)
+
+
 def lid_angle(t):
-    """Lifts gently, overshoots a little on the hinge, settles."""
-    over = 1.022
-    if t < 3.25:
-        k = lerp(0, over, inout(seg(t, 0.8, 3.25)))
-    else:
-        k = lerp(over, 1.0, inout(seg(t, 3.25, 3.95)))
-    return OPEN_DEG * k
+    """Opened by hand: a fingertip cracks it past the magnets, a brief pause as the hand moves up the lid,
+    then one smooth push that slows to a stop. No bounce."""
+    crack = 7.0 * inout(seg(t, 0.42, 0.72))
+    creep = 2.0 * seg(t, 0.72, 0.86)
+    push = (OPEN_DEG - 9.0) * sine_inout(seg(t, 0.86, 1.85))
+    return crack + creep + push
 
 
 # ---------------------------------------------------------------- dimensions (metres)
@@ -103,8 +107,8 @@ KY0 = KY1 - KH
 KX0, KX1 = -KW / 2, KW / 2
 WELL_DEPTH = 0.0009
 
-# trackpad
-TPW, TPH = 0.152, 0.094
+# trackpad (Windows-laptop size, not the very wide Mac pad)
+TPW, TPH = 0.124, 0.078
 TPY1 = KY0 - 0.0135
 TPY0 = TPY1 - TPH
 
@@ -360,35 +364,8 @@ def draw_labels(path):
     im.save(path)
 
 
-def draw_deck(path):
-    """Speaker grille holes on the top case, in base XY."""
-    pxm = 4096 / W
-    wpx, hpx = 4096, int(round(D * pxm))
-    im = Image.new("L", (wpx, hpx), 0)
-    dr = ImageDraw.Draw(im)
-    pitch, rad = 0.00105, 0.00036
-    for side in (-1, 1):
-        gx0 = KW / 2 + 0.0085
-        gx1 = gx0 + 0.0175
-        xa, xb = (gx0, gx1) if side > 0 else (-gx1, -gx0)
-        y = KY0 + 0.002
-        row = 0
-        while y < KY1 - 0.002:
-            x = xa + (pitch / 2 if row % 2 else 0)
-            while x < xb:
-                cx, cy = (x + W / 2) * pxm, (D / 2 - y) * pxm
-                r = rad * pxm
-                dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
-                x += pitch
-            y += pitch * 0.866
-            row += 1
-    im.save(path)
-
-
 labels_png = os.path.join(TEX_DIR, "key_labels.png")
-deck_png = os.path.join(TEX_DIR, "deck_holes.png")
 draw_labels(labels_png)
-draw_deck(deck_png)
 
 # ---------------------------------------------------------------- animated values
 anim = []  # (socket, fn(t)) keyed per frame
@@ -403,25 +380,9 @@ def backlight(t):
 
 
 # ---------------------------------------------------------------- materials
-# aluminium for the base, with speaker holes
+# aluminium for the base (speakers fire down, as on most Windows laptops: no grilles on the deck)
 m_base, nt, b = simple("Aluminium base", ALU, metallic=1.0, rough=0.32)
-mask_top, tc = top_mask(nt)
-holes_img = bpy.data.images.load(deck_png)
-holes = planar_image(nt, tc, holes_img, -W / 2, -D / 2, W, D)
-hm = math_node(nt, "MULTIPLY", holes.outputs["Color"], mask_top)
-mix_c = node(nt, "ShaderNodeMix", data_type="RGBA")
-link(nt, hm, mix_c.inputs["Factor"])
-mix_c.inputs["A"].default_value = (*ALU, 1)
-mix_c.inputs["B"].default_value = (0.015, 0.016, 0.016, 1)
-link(nt, mix_c.outputs["Result"], b.inputs["Base Color"])
-link(nt, math_node(nt, "ADD", math_node(nt, "MULTIPLY", hm, 0.35), 0.32), b.inputs["Roughness"])
-bp = micro_bump(nt, b)
-hb = node(nt, "ShaderNodeBump")
-hb.inputs["Strength"].default_value = 0.6
-hb.inputs["Distance"].default_value = 0.0004
-link(nt, math_node(nt, "MULTIPLY", hm, -1.0), hb.inputs["Height"])
-link(nt, bp.outputs["Normal"], hb.inputs["Normal"])
-link(nt, hb.outputs["Normal"], b.inputs["Normal"])
+micro_bump(nt, b)
 
 # aluminium for the lid, with the Skevia mark inlaid (polished) on the back
 m_lid, nt, b = simple("Aluminium lid", ALU, metallic=1.0, rough=0.32)
@@ -491,19 +452,28 @@ m_print = simple("Bezel print", (0.11, 0.115, 0.115), rough=0.4)[0]
 m_lens = simple("Lens", (0.01, 0.015, 0.03), rough=0.02, spec=1.0)[0]
 m_rubber = simple("Rubber", (0.02, 0.02, 0.02), rough=0.8)[0]
 
-# the display: an image sequence of the boot animation, behind glass
+# the display: an image sequence of the desktop and ANVIL opening, behind glass
 m_screen, nt, b = simple("Display", (0.0, 0.0, 0.0), rough=0.0, spec=0.55)
 first = os.path.join(os.path.abspath(args.screens), "screen_001.png")
 seq = bpy.data.images.load(first)
 seq.source = "SEQUENCE"
+n_screens = len([n for n in os.listdir(args.screens) if n.startswith("screen_") and n.endswith(".png")])
 tex = node(nt, "ShaderNodeTexImage", image=seq, interpolation="Linear", extension="EXTEND")
-tex.image_user.frame_duration = 64
+tex.image_user.frame_duration = n_screens
 tex.image_user.frame_start = POWER_F
 tex.image_user.frame_offset = 0
 tex.image_user.use_auto_refresh = True
 tex.image_user.use_cyclic = False
 link(nt, tex.outputs["Color"], b.inputs["Emission Color"])
-setin(b, "Emission Strength", args.screen_nits)
+
+
+def wake(t):
+    """Panel backlight: dark until the laptop wakes, then ramps up quickly and eases into full brightness."""
+    k = seg(t, POWER_T, POWER_T + 0.45)
+    return 1 - (1 - k) ** 2.2
+
+
+animate(b.inputs["Emission Strength"], lambda t: args.screen_nits * wake(t))
 smudges(nt, b, 0.0, 0.018)
 
 # desk
@@ -545,16 +515,6 @@ cutter("cut well", prism_bm(rrect(KX0, KY0, KX1, KY1, 0.004, 8), TOP - WELL_DEPT
 cutter("cut pad", prism_bm(rrect(-TPW / 2 - 0.0004, TPY0 - 0.0004, TPW / 2 + 0.0004, TPY1 + 0.0004, 0.0074, 10),
                            TOP - 0.0014, TOP + 0.01), m_port)
 
-
-def uv_sphere_bm(cx, cy, cz, rx, ry, rz, nu=32, nv=16):
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=nu, v_segments=nv, radius=1.0)
-    for v in bm.verts:
-        v.co = Vector((cx + v.co.x * rx, cy + v.co.y * ry, cz + v.co.z * rz))
-    return bm
-
-
-cutter("cut notch", uv_sphere_bm(0, -D / 2 - 0.001, TOP + 0.0005, 0.034, 0.0075, 0.0034), m_base)
 
 
 def port_bm(y, w, h, depth=0.007, r=None):
@@ -766,24 +726,34 @@ def shake(n, amp, f_lo=0.12, f_hi=1.1):
     return lambda t: amp * sum(a * math.sin(math.tau * f * t + p) for f, p, a in waves) / norm * 1.6
 
 
-sx, sy, sz = shake(5, 0.0022), shake(5, 0.0016), shake(5, 0.0018)
-tx, tz = shake(4, 0.0012), shake(4, 0.0012)
-roll = shake(4, math.radians(0.35))
+# a calm operator: small, slow drift rather than jitter
+sx, sy, sz = shake(5, 0.0013, 0.08, 0.6), shake(5, 0.001, 0.08, 0.6), shake(5, 0.0011, 0.08, 0.6)
+tx, tz = shake(4, 0.0007, 0.08, 0.5), shake(4, 0.0007, 0.08, 0.5)
+roll = shake(4, math.radians(0.2), 0.06, 0.4)
+
+PUSH = (0.45, 1.95)             # the fast push-in, as the lid comes up
+
+
+def push_curve(s):
+    """Gets up to speed quickly, then a long glide to a stop (no snap at either end)."""
+    r = clamp(s / 0.22)
+    ramp = r * r * (3 - 2 * r)
+    return ramp * (1 - (1 - s) ** 4)
 
 
 def camera_at(t):
-    c = inout(seg(t, 0.0, DUR))
-    rise = inout(seg(t, 0.3, 3.3))
-    target = Vector((lerp(0.0, 0.0, rise), lerp(-0.01, 0.035, rise), lerp(0.015, 0.098, rise)))
-    az = math.radians(lerp(33, 21, c))
-    el = math.radians(lerp(33, 17, c))
-    dist = lerp(0.96, 0.885, c)
+    p = push_curve(seg(t, *PUSH))
+    d = inout(seg(t, PUSH[1] - 0.3, DUR))          # slow drift for the rest of the shot
+    target = Vector((0.0, lerp(0.0, 0.035, p), lerp(0.01, 0.098, p)))
+    az = math.radians(lerp(36, 24, p) - 3 * d)
+    el = math.radians(lerp(40, 19, p) - 2 * d)
+    dist = lerp(1.85, 0.93, p) - 0.045 * d
     pos = target + dist * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     pos += Vector((sx(t), sy(t), sz(t)))
     aim = target + Vector((tx(t), 0, tz(t)))
     q = (aim - pos).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), roll(t))
-    # pull focus with the lid: lid top when closed, centre of the screen once it stands up
-    a = -math.radians(lid_angle(t))
+    # focus follows the lid a beat behind, as a focus puller would: lid top when closed, then the screen
+    a = -math.radians(lid_angle(max(0.0, t - 0.22)))
     yl = -H * 0.47
     focus_pt = PIVOT + Vector((0.0, yl * math.cos(a), yl * math.sin(a)))
     return pos, q, focus_pt

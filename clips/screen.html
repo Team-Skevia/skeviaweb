@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Laptop screen: desktop to ANVIL</title>
+    <!--
+      What the laptop's display shows in the hero film: a 1920 x 1200 Windows 11 desktop at 100% scale.
+      Built from real screenshots: taskbar.png (and taskbar-desktop.png, made from it by capture_screen.py)
+      and app-window.png (ANVIL's window).
+      renderAt(t) draws the screen at film time t (seconds); capture_screen.py steps through it.
+      Open it in a browser to watch it loop.
+    -->
+    <style>
+      html, body { margin: 0; background: #111; overflow: hidden; }
+      body { display: grid; place-items: center; height: 100vh; }
+
+      #screen {
+        position: relative;
+        width: 1920px;
+        height: 1200px;
+        overflow: hidden;
+        background: #000;
+        flex: none;
+      }
+
+      #screen > * { position: absolute; }
+
+      #wall { left: 0; top: 0; width: 1920px; height: 1200px; }
+
+      /* Taskbar: 48 px tall at 100%. The screenshot is 1911 x 45, so the bar's own colour fills the edges. */
+      #taskbar {
+        left: 0; top: 1152px; width: 1920px; height: 48px;
+        background: rgb(33, 31, 39);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      }
+
+      #bar { left: 4px; top: 1155px; width: 1911px; height: 45px; }
+      #bar > * { position: absolute; }
+      #bar .img { left: 0; top: 0; width: 1911px; height: 45px; }
+
+      /* ANVIL's taskbar button, in the screenshot's own pixel coordinates */
+      #tile {
+        left: 1221px; top: 2px; width: 40px; height: 40px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.063);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+        opacity: 0;
+      }
+
+      #dash {
+        left: 1238px; top: 38px; width: 6px; height: 3px;
+        border-radius: 1.5px;
+        background: rgb(154, 154, 157);
+        opacity: 0;
+      }
+
+      #pill {
+        left: 1233px; top: 38px; width: 16px; height: 3px;
+        border-radius: 1.5px;
+        background: rgb(76, 194, 255);
+        transform-origin: 50% 50%;
+        opacity: 0;
+      }
+
+      /* clean bar grain (an empty stretch 300 px to the right) under the icon, so pressing it reveals no copy */
+      #patch {
+        left: 1226px; top: 7px; width: 30px; height: 30px;
+        background: url(taskbar-desktop.png) -1526px -7px / 1911px 45px no-repeat;
+      }
+
+      /* the icon itself, cut from the bar so it can be pressed */
+      #icon {
+        left: 1226px; top: 7px; width: 30px; height: 30px;
+        background: url(taskbar-desktop.png) -1226px -7px / 1911px 45px no-repeat;
+        transform-origin: 50% 50%;
+      }
+
+      /* ANVIL's window, its real size, centred on the work area; Windows 11 rounds corners and casts a shadow */
+      #win {
+        left: 374px; top: 188px; width: 1172px; height: 775px;
+        background: url(app-window.png) 0 0 / 1172px 775px no-repeat;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 26px 64px rgba(0, 0, 0, 0.5), 0 6px 18px rgba(0, 0, 0, 0.35);
+        transform-origin: 50% 50%;
+        opacity: 0;
+      }
+
+      /* standard arrow pointer at 100% (32 px cursor box) */
+      #cursor { left: 0; top: 0; width: 32px; height: 32px; opacity: 0; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="screen">
+      <svg id="wall" viewBox="0 0 2376 1485" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="sky" cx="0.62" cy="0.58" r="0.85">
+            <stop offset="0" stop-color="#0e3a22" />
+            <stop offset="0.45" stop-color="#082416" />
+            <stop offset="1" stop-color="#030b07" />
+          </radialGradient>
+          <linearGradient id="r1" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#0a5a2c" stop-opacity="0" />
+            <stop offset="0.35" stop-color="#1c9a4c" />
+            <stop offset="0.7" stop-color="#5fe08e" />
+            <stop offset="1" stop-color="#8fe8ad" stop-opacity="0.15" />
+          </linearGradient>
+          <linearGradient id="r2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0c4a2a" stop-opacity="0" />
+            <stop offset="0.5" stop-color="#16804a" />
+            <stop offset="1" stop-color="#0b3d22" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="r3" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#9ff0b8" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#d8ffe4" stop-opacity="0.9" />
+            <stop offset="1" stop-color="#9ff0b8" stop-opacity="0" />
+          </linearGradient>
+          <filter id="b60" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="60" /></filter>
+          <filter id="b24" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="24" /></filter>
+          <filter id="b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" /></filter>
+        </defs>
+        <rect width="2376" height="1485" fill="url(#sky)" />
+        <ellipse cx="1500" cy="860" rx="1000" ry="480" fill="#1f8a4a" opacity="0.16" filter="url(#b60)" />
+        <path d="M 180 1485 C 620 1270 900 1100 1260 1000 C 1640 900 1960 880 2376 645 L 2376 925 C 1980 1085 1680 1085 1330 1170 C 980 1260 760 1390 560 1485 Z"
+              fill="url(#r2)" opacity="0.9" filter="url(#b24)" />
+        <path d="M 360 1485 C 760 1140 1060 945 1400 828 C 1740 710 2020 600 2376 322 L 2376 505 C 2050 752 1780 860 1460 968 C 1130 1078 860 1270 620 1485 Z"
+              fill="url(#r1)" opacity="0.92" filter="url(#b24)" />
+        <path d="M 360 1485 C 760 1140 1060 945 1400 828 C 1740 710 2020 600 2376 322"
+              fill="none" stroke="url(#r3)" stroke-width="10" opacity="0.75" filter="url(#b6)" />
+        <path d="M 900 1485 C 1150 1236 1420 1118 1720 1054 C 2010 991 2200 946 2376 838 L 2376 892 C 2200 1005 2010 1048 1740 1108 C 1460 1170 1220 1280 1010 1485 Z"
+              fill="url(#r1)" opacity="0.45" filter="url(#b24)" />
+        <rect width="2376" height="1485" fill="url(#sky)" opacity="0.18" />
+      </svg>
+
+      <div id="win"></div>
+
+      <div id="taskbar"></div>
+      <div id="bar">
+        <img class="img" src="taskbar-desktop.png" alt="" />
+        <div id="patch"></div>
+        <div id="icon"></div>
+        <div id="tile"></div>
+        <div id="dash"></div>
+        <div id="pill"></div>
+      </div>
+
+      <svg id="cursor" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M 1 1 L 1 18.2 L 5 14.4 L 8 21.3 L 10.7 20.2 L 7.8 13.4 L 13.3 13.4 Z"
+              fill="#fff" stroke="#000" stroke-width="1" stroke-linejoin="round" />
+        <!-- the "working in the background" ring -->
+        <g id="busy" opacity="0">
+          <circle cx="17" cy="20" r="4.2" fill="none" stroke="#000" stroke-width="3" opacity="0.5" />
+          <g id="spin">
+            <circle cx="17" cy="20" r="4.2" fill="none" stroke="#3aa0f0" stroke-width="1.9"
+                    stroke-dasharray="17.5 8.9" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <script>
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const seg = (t, a, b) => clamp((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const inOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+      const outCubic = (k) => 1 - Math.pow(1 - k, 3);
+      const outExpo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
+
+      // Film times (seconds). Keep POWER in step with POWER_T in laptop_scene.py.
+      const POWER = 1.9;        // backlight comes up on the desktop
+      const SHOW = 2.45;        // the pointer appears (a hand finds the touchpad)
+      const MOVE = [2.55, 3.22];
+      const HOVER = 3.12;       // the pointer reaches ANVIL's button
+      const PRESS = 3.32, RELEASE = 3.41;
+      const OPEN = 3.7;         // window starts to appear
+      const FOCUS = 3.78;       // ANVIL's button shows it's the active app
+
+      // pointer path in screen pixels: from the middle of the desktop down to ANVIL's icon, a slight arc,
+      // then a small correction as it lands
+      const P0 = [1310, 600], C1 = [1330, 880], C2 = [1270, 1110], P1 = [1238, 1172];
+      const bez = (k) => {
+        const u = 1 - k;
+        return [0, 1].map((i) => u * u * u * P0[i] + 3 * u * u * k * C1[i] + 3 * u * k * k * C2[i] + k * k * k * P1[i]);
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function renderAt(t) {
+        const m = seg(t, MOVE[0], MOVE[1]);
+        let [x, y] = bez(inOut(m));
+        const settle = 1 - outCubic(seg(t, MOVE[1], MOVE[1] + 0.09));
+        if (m >= 1) { x += 2 * settle; y -= 1.5 * settle; }
+        $("cursor").style.opacity = t >= SHOW ? 1 : 0;
+        $("cursor").style.transform = `translate(${(x - 1).toFixed(2)}px, ${(y - 1).toFixed(2)}px)`;
+
+        // button: hover, press (Windows 11 squashes the icon), then the focused tile
+        const pressed = t >= PRESS && t < RELEASE;
+        const hover = outCubic(seg(t, HOVER, HOVER + 0.1));
+        $("tile").style.opacity = (pressed ? 0.7 : hover).toFixed(3);
+        let s = 1;
+        if (pressed) s = lerp(1, 0.82, outCubic(seg(t, PRESS, PRESS + 0.05)));
+        else if (t >= RELEASE) s = lerp(0.82, 1, outCubic(seg(t, RELEASE, RELEASE + 0.16)));
+        $("icon").style.transform = `scale(${s.toFixed(4)})`;
+
+        // running dash while it starts, then the accent line grows out of it once the window has focus
+        $("dash").style.opacity = t >= RELEASE && t < FOCUS ? outCubic(seg(t, RELEASE, RELEASE + 0.08)) : 0;
+        const f = outCubic(seg(t, FOCUS, FOCUS + 0.18));
+        $("pill").style.opacity = t >= FOCUS ? 1 : 0;
+        $("pill").style.transform = `scaleX(${lerp(6 / 16, 1, f).toFixed(4)})`;
+
+        // busy pointer between the click and the window
+        const busy = t >= RELEASE + 0.02 && t < OPEN + 0.3;
+        $("busy").setAttribute("opacity", busy ? 1 : 0);
+        $("spin").setAttribute("transform", `rotate(${((t * 540) % 360).toFixed(1)} 17 20)`);
+
+        // window: fades in and grows into place (Windows 11's open animation)
+        $("win").style.opacity = seg(t, OPEN, OPEN + 0.12).toFixed(3);
+        $("win").style.transform = `scale(${lerp(0.9, 1, outExpo(seg(t, OPEN, OPEN + 0.3))).toFixed(4)})`;
+      }
+
+      window.renderAt = renderAt;
+      window.FILM = { power: POWER, end: 6.0 };
+
+      if (!new URLSearchParams(location.search).has("rec")) {
+        const fit = () => ($("screen").style.zoom = Math.min(innerWidth / 1920, innerHeight / 1200));
+        addEventListener("resize", fit);
+        fit();
+        const t0 = performance.now();
+        const tick = (now) => {
+          renderAt(POWER + (((now - t0) / 1000) % (6.0 - POWER + 1)));
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      } else {
+        renderAt(POWER);
+      }
+    </script>
+  </body>
+</html>
