@@ -9,10 +9,15 @@ if not "%BRANCH%"=="main" (
   goto :end
 )
 
+findstr /R /C:"FORM_KEY = .[0-9a-zA-Z]" script.js >nul || (
+  echo The form key is still missing from line 7 of script.js. Nothing was pushed.
+  goto :end
+)
+
 git add -- %FILES% || goto :failed
 git diff --cached --quiet -- %FILES%
 if errorlevel 1 (
-  git commit -m "New hero animation, contact form, privacy page and punchier copy" -- %FILES% || goto :failed
+  git commit -m "Send the contact form from the website" -- %FILES% || goto :failed
 )
 git push origin main || goto :failed
 echo.

@@ -4,7 +4,7 @@ document.querySelectorAll("[data-year]").forEach((el) => {
 
 // The contact form is delivered to inquiries@skevia.net by Web3Forms (web3forms.com).
 // Paste the access key they email you between the quotes. It is meant to be public.
-const FORM_KEY = "";
+const FORM_KEY = "b636a5ae-8f0e-4d1e-9ff1-b7d38cdd4e80";
 
 document.querySelectorAll("form[data-send]").forEach((form) => {
   const button = form.querySelector('[type="submit"]');
@@ -41,11 +41,7 @@ document.querySelectorAll("form[data-send]").forEach((form) => {
     const subject = data.get("subject").trim();
     const message = data.get("message").trim();
     const mail = `mailto:inquiries@skevia.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\r?\n/g, "\r\n"))}`;
-    // Until the key is in, hand the note to the visitor's email app, as the site did before
-    if (!FORM_KEY) {
-      window.location.href = mail;
-      return say("Opening your email app. If nothing happens, email us at", mail);
-    }
+    if (!FORM_KEY) return say("This form isn’t connected yet. Email us at", mail);
 
     button.disabled = true;
     label.textContent = "Sending…";
