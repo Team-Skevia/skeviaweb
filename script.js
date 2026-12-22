@@ -2,20 +2,75 @@ document.querySelectorAll("[data-year]").forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
 
-(() => {
-  const composer = document.querySelector(".email-composer");
-  if (!composer) return;
+// The contact form is delivered to inquiries@skevia.net by Web3Forms (web3forms.com).
+// Paste the access key they email you between the quotes. It is meant to be public.
+const FORM_KEY = "";
 
-  composer.addEventListener("submit", (event) => {
+document.querySelectorAll("form[data-send]").forEach((form) => {
+  const button = form.querySelector('[type="submit"]');
+  const label = button.querySelector("span");
+  const idle = label.textContent;
+  const status = document.getElementById(form.dataset.status);
+
+  // A line under the form, with a way to email us instead when sending from the page fails
+  const say = (text, mail) => {
+    status.textContent = text;
+    if (!mail) return;
+    const link = document.createElement("a");
+    link.href = mail;
+    link.textContent = "inquiries@skevia.net";
+    status.append(" ", link, ".");
+  };
+
+  form.addEventListener("reset", () => say(""));
+
+  // "Tell me when it's out" on the home page lands here with the note already written
+  let done = "Sent. Thanks for writing.";
+  if (new URLSearchParams(window.location.search).get("about") === "anvil") {
+    form.elements.subject.value = "Tell me when ANVIL is out";
+    form.elements.message.value = "Please tell me when ANVIL is out.";
+    form.elements.email.focus();
+    done = "Thanks. We’ll email you when ANVIL is out.";
+  }
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const draft = new FormData(composer);
-    const subject = encodeURIComponent(draft.get("subject").trim());
-    const body = encodeURIComponent(draft.get("body").replace(/\r?\n/g, "\r\n"));
-    window.location.href = `${composer.action}?subject=${subject}&body=${body}`;
-  });
-})();
+    if (button.disabled) return;
+    const data = new FormData(form);
+    const email = data.get("email").trim();
+    const subject = data.get("subject").trim();
+    const message = data.get("message").trim();
+    const mail = `mailto:inquiries@skevia.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\r?\n/g, "\r\n"))}`;
+    // Until the key is in, hand the note to the visitor's email app, as the site did before
+    if (!FORM_KEY) {
+      window.location.href = mail;
+      return say("Opening your email app. If nothing happens, email us at", mail);
+    }
 
-// Home film: plays once when the page opens, then rests on the open laptop.
+    button.disabled = true;
+    label.textContent = "Sending…";
+    say("");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: FORM_KEY, from_name: "skevia.net", email, subject, message, ...(data.has("botcheck") && { botcheck: true }) }),
+        signal: AbortSignal.timeout?.(20000),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
+      form.reset();
+      say(done);
+    } catch {
+      say("That didn’t send. Try again, or email us at", mail);
+    } finally {
+      button.disabled = false;
+      label.textContent = idle;
+    }
+  });
+});
+
+// Home film: plays once when the page opens, then rests on its last frame.
 // The words over it appear once it has finished. With reduced motion it does not play.
 (() => {
   const video = document.querySelector(".hero-video");

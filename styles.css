@@ -185,6 +185,12 @@ main {
   text-decoration: underline;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
 /* Buttons and links */
 .btn {
   display: inline-block;
@@ -203,7 +209,7 @@ main {
 .hero {
   position: relative;
   overflow: hidden;
-  background: #1c130d;
+  background: #0c2b1d;
   color: #fff;
 }
 
@@ -223,7 +229,7 @@ main {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(14, 10, 7, 0.8) 0%, rgba(14, 10, 7, 0.55) 30%, rgba(14, 10, 7, 0) 56%);
+  background: linear-gradient(90deg, rgba(6, 24, 16, 0.8) 0%, rgba(6, 24, 16, 0.55) 30%, rgba(6, 24, 16, 0) 56%);
   pointer-events: none;
   transition: opacity 1.2s ease;
 }
@@ -236,7 +242,7 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 1.125rem;
+  gap: 1.375rem;
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
 }
 
@@ -245,33 +251,20 @@ main {
 }
 
 .hero-logo img {
-  width: min(15rem, 100%);
+  width: min(18rem, 100%);
   height: auto;
-}
-
-.hero h1 {
-  max-width: 15ch;
-  font-size: clamp(2.25rem, 3.8vw, 3.375rem);
-  line-height: 1.08;
-}
-
-.hero .lead {
-  max-width: 25rem;
-  text-wrap: balance;
-  color: rgba(255, 255, 255, 0.84);
-  font-size: 1.25rem;
-  line-height: 1.5;
 }
 
 .hero .price {
   color: rgba(255, 255, 255, 0.78);
+  font-size: 1.3125rem;
 }
 
 .price strong {
-  margin-right: 0.625rem;
+  margin-right: 0.75rem;
   color: #fff;
   font-family: var(--serif);
-  font-size: 1.75rem;
+  font-size: 2.125rem;
 }
 
 .btn-light {
@@ -282,6 +275,30 @@ main {
 
 .btn-light:hover {
   background: #dce8df;
+}
+
+.hero .btn {
+  width: min(18rem, 100%);
+  padding: 1rem 1.25rem;
+  font-size: 1.3125rem;
+  text-align: center;
+}
+
+.composer-send:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.hero :focus-visible {
+  outline-color: #fff;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.botcheck {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -317,6 +334,12 @@ main {
     transition: opacity 0.4s ease, visibility 0.4s;
   }
 
+  /* Never so wide that they reach the shelf in the film */
+  .hero-logo img,
+  .hero .btn {
+    width: min(18rem, 29vw);
+  }
+
   .hero.is-playing::before {
     opacity: 0;
   }
@@ -340,7 +363,7 @@ main {
   }
 }
 
-/* Narrow screens: the film on top, a tighter crop on the laptop, the words below */
+/* Narrow screens: the film on top, a tighter crop on the computer, the words below */
 @media (max-width: 860px) {
   .hero::before {
     display: none;
@@ -349,7 +372,7 @@ main {
   .hero-video {
     height: auto;
     aspect-ratio: 4 / 3;
-    object-position: 78% 50%;
+    object-position: 100% 50%;
   }
 
   .hero-copy {
@@ -504,15 +527,40 @@ h3 {
   background: linear-gradient(135deg, #f1f6f2, #e2ebe4);
 }
 
-/* Eco: a short band */
+/* Impact: the pitch, then three points with their sources */
 .eco {
-  padding-block: 3rem;
+  padding-block: 4rem;
 }
 
 .eco p {
   max-width: 42rem;
   color: var(--body);
   font-size: 1.1875rem;
+}
+
+.eco-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.eco-points > div {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.125rem;
+  border-top: 3px solid var(--forest);
+}
+
+.eco-points p {
+  font-size: 1.0625rem;
+}
+
+.eco-points .source {
+  margin-top: auto;
+  padding-top: 0.875rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .split {
@@ -609,7 +657,8 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .steps {
+  .steps,
+  .eco-points {
     grid-template-columns: 1fr;
   }
 }
@@ -772,6 +821,26 @@ h3 {
 
 .composer-help {
   margin-top: -1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.column > .form-status {
+  margin-top: -0.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* Privacy */
+.legal h2 {
+  font-size: 1.375rem;
+}
+
+.legal section p + p {
+  margin-top: 0.75rem;
+}
+
+.updated {
   color: var(--muted);
   font-size: 0.9375rem;
 }
