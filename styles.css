@@ -382,57 +382,6 @@ main {
   }
 }
 
-/* How far ANVIL may go */
-.asks {
-  padding-block: 4rem;
-  border-top: 1px solid var(--line);
-}
-
-.asks > .split > div > p {
-  color: var(--body);
-  font-size: 1.1875rem;
-}
-
-.levels {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: level;
-}
-
-.levels li {
-  position: relative;
-  padding: 1rem 0 1rem 3rem;
-  border-top: 1px solid var(--line);
-  color: var(--body);
-  counter-increment: level;
-}
-
-.levels li:first-child {
-  border-top: 3px solid var(--forest);
-}
-
-.levels li::before {
-  content: counter(level);
-  position: absolute;
-  left: 0;
-  color: var(--green);
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-.levels strong {
-  display: block;
-  color: var(--ink);
-}
-
-.levels strong span {
-  margin-left: 0.5rem;
-  color: var(--green);
-  font-size: 0.875rem;
-}
-
 .section-lead {
   margin: -1rem 0 2rem;
   color: var(--body);
@@ -563,17 +512,6 @@ h3 {
   font-size: 0.875rem;
 }
 
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 4rem;
-}
-
-.split > div p {
-  color: var(--body);
-  font-size: 1.1875rem;
-}
-
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -648,11 +586,6 @@ h3 {
 }
 
 @media (max-width: 960px) {
-  .split {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
   .uses {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
